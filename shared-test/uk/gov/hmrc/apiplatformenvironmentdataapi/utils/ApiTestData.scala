@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.apiplatformenvironmentdataapi.utils
 
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models._
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.*
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.{ApiContext, ApiVersionNbr}
-import uk.gov.hmrc.apiplatformenvironmentdataapi.models._
+import uk.gov.hmrc.apiplatformenvironmentdataapi.models.*
 
 trait ApiTestData {
   val aServiceName: ServiceName = ServiceName("hello-world")
@@ -28,10 +28,43 @@ trait ApiTestData {
   private val description               = "a default def"
   private val versionNbr: ApiVersionNbr = ApiVersionNbr("1.0")
   private val uriPattern                = "/hello/{user}"
-  private val endpoint: Endpoint        = Endpoint(uriPattern, "hello user", HttpMethod.GET, AuthType.USER, ResourceThrottlingTier.UNLIMITED, None, List(QueryParameter("user", true)))
-  val apiVersions                       = Map(versionNbr -> ApiVersion(versionNbr, ApiStatus.STABLE, ApiAccessType.PUBLIC, List(endpoint), true, None, ApiVersionSource.OAS))
-  val apiVersionResponse                = Map(versionNbr -> VersionResponse(versionNbr, ApiStatus.STABLE, List(EndpointResponse(uriPattern, HttpMethod.GET))))
 
-  val anApiDefinition = ApiDefinition(aServiceName, "http://localhost", name, description, apiContext, apiVersions, false, None, List.empty)
-  val apiResponse     = ApiResponse(aServiceName, apiContext, name, description, apiVersionResponse)
+  private val endpoint: Endpoint =
+    Endpoint(
+      Endpoint.UriPattern(uriPattern),
+      Endpoint.Name("hello user"),
+      HttpMethod.Get,
+      AuthType.User,
+      ResourceThrottlingTier.Unlimited,
+      None,
+      List(QueryParameter("user", true))
+    )
+
+  val apiVersions =
+    Map(
+      versionNbr -> ApiVersion(versionNbr, ApiStatus.Stable, ApiAccessType.Public, List(endpoint), true, None, ApiVersionSource.OAS)
+    )
+
+  val apiVersionResponse =
+    Map(
+      versionNbr -> VersionResponse(
+        versionNbr,
+        ApiStatus.Stable,
+        List(EndpointResponse(uriPattern, HttpMethod.Get))
+      )
+    )
+
+  val anApiDefinition = ApiDefinition(
+    aServiceName,
+    ApiDefinition.ServiceBaseUrl("http://localhost"),
+    ApiDefinition.Name(name),
+    ApiDefinition.Description(description),
+    apiContext,
+    apiVersions,
+    false,
+    None,
+    List.empty
+  )
+
+  val apiResponse = ApiResponse(aServiceName, apiContext, name, description, apiVersionResponse)
 }

@@ -26,7 +26,7 @@ import uk.gov.hmrc.apiplatformenvironmentdataapi.utils.{ApplicationTestData, Asy
 class ApplicationsServiceSpec extends AsyncHmrcSpec with ApplicationTestData {
 
   trait Setup extends ThirdPartyApplicationConnectorMockModule {
-    implicit val hc: HeaderCarrier = HeaderCarrier()
+    given hc: HeaderCarrier = HeaderCarrier()
 
     val underTest = new ApplicationsService(mockThirdPartyApplicationConnector)
 

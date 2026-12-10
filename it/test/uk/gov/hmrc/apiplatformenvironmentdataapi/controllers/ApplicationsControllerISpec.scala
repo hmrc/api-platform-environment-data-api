@@ -16,13 +16,13 @@
 
 package uk.gov.hmrc.apiplatformenvironmentdataapi.controllers
 
-import org.scalatest.matchers.must.Matchers.convertToAnyMustWrapper
+// import org.scalatest.matchers.must.Matchers.convertToAnyMustWrapper
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
 import play.api.Configuration
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.test.WireMockSupport
 
 import uk.gov.hmrc.apiplatformenvironmentdataapi.models.ErrorResponse
@@ -58,7 +58,7 @@ class ApplicationsControllerISpec extends AsyncHmrcSpec with WireMockSupport wit
 
       val result = route(app, fakeRequest).get
 
-      status(result) mustBe OK
+      status(result) shouldBe OK
       // the response body is tested in `tests/.../ApplicationsControllerSpec` so not repeated here
     }
 
@@ -69,8 +69,8 @@ class ApplicationsControllerISpec extends AsyncHmrcSpec with WireMockSupport wit
 
       val result = route(app, fakeRequest).get
 
-      status(result) mustBe BAD_REQUEST
-      contentAsJson(result) mustBe ErrorResponse("BAD_REQUEST", "Invalid or missing query parameters").asJson
+      status(result) shouldBe BAD_REQUEST
+      contentAsJson(result) shouldBe ErrorResponse("BAD_REQUEST", "Invalid or missing query parameters").asJson
     }
 
     "return 400 when the query parameters are not valid" in new Setup {
@@ -80,8 +80,8 @@ class ApplicationsControllerISpec extends AsyncHmrcSpec with WireMockSupport wit
 
       val result = route(app, fakeRequest).get
 
-      status(result) mustBe BAD_REQUEST
-      contentAsJson(result) mustBe ErrorResponse("BAD_REQUEST", "Invalid or missing query parameters").asJson
+      status(result) shouldBe BAD_REQUEST
+      contentAsJson(result) shouldBe ErrorResponse("BAD_REQUEST", "Invalid or missing query parameters").asJson
     }
   }
 }

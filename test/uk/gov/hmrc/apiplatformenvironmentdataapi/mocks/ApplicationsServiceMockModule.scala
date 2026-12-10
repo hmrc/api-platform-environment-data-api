@@ -31,15 +31,15 @@ trait ApplicationsServiceMockModule extends MockitoSugar with ArgumentMatchersSu
   object GetApplicationByClientId {
 
     def returns(application: ApplicationWithCollaborators) =
-      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(*)).thenReturn(Future.successful(Some(application)))
+      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(using *)).thenReturn(Future.successful(Some(application)))
 
     def returnsNotFound() =
-      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(*)).thenReturn(Future.successful(None))
+      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(using *)).thenReturn(Future.successful(None))
 
     def fails() =
-      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(*)).thenReturn(Future.failed(new Exception("bang")))
+      when(mockApplicationsService.getApplicationByClientId(*[ClientId])(using *)).thenReturn(Future.failed(new Exception("bang")))
 
     def verifyCalledWith(clientId: ClientId) =
-      verify(mockApplicationsService).getApplicationByClientId(eqTo(clientId))(*)
+      verify(mockApplicationsService).getApplicationByClientId(eqTo(clientId))(using *)
   }
 }

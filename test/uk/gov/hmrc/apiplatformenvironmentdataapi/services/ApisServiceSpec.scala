@@ -19,12 +19,12 @@ package uk.gov.hmrc.apiplatformenvironmentdataapi.services
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.apiplatformenvironmentdataapi.mocks.ApiDefinitionConnectorMockModule
-import uk.gov.hmrc.apiplatformenvironmentdataapi.utils.{AsyncHmrcSpec, _}
+import uk.gov.hmrc.apiplatformenvironmentdataapi.utils.{AsyncHmrcSpec, *}
 
 class ApisServiceSpec extends AsyncHmrcSpec with ApiTestData {
 
   trait Setup extends ApiDefinitionConnectorMockModule {
-    implicit val hc: HeaderCarrier = HeaderCarrier()
+    given hc: HeaderCarrier = HeaderCarrier()
 
     val underTest = new ApisService(mockApiDefinitionConnector)
   }

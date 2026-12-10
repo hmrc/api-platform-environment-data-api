@@ -20,7 +20,7 @@ import scala.concurrent.Future
 
 import org.mockito.{ArgumentMatchersSugar, MockitoSugar}
 
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models._
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.*
 import uk.gov.hmrc.apiplatformenvironmentdataapi.connectors.ApiDefinitionConnector
 
 trait ApiDefinitionConnectorMockModule extends MockitoSugar with ArgumentMatchersSugar {
@@ -30,15 +30,15 @@ trait ApiDefinitionConnectorMockModule extends MockitoSugar with ArgumentMatcher
   object FetchApi {
 
     def returns(api: ApiDefinition) =
-      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(*)).thenReturn(Future.successful(Some(api)))
+      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(using *)).thenReturn(Future.successful(Some(api)))
 
     def returnsNone() =
-      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(*)).thenReturn(Future.successful(None))
+      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(using *)).thenReturn(Future.successful(None))
 
     def fails() =
-      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(*)).thenReturn(Future.failed(new Exception("bang")))
+      when(mockApiDefinitionConnector.fetchApi(*[ServiceName])(using *)).thenReturn(Future.failed(new Exception("bang")))
 
     def verifyCalledWith(serviceName: ServiceName) =
-      verify(mockApiDefinitionConnector).fetchApi(eqTo(serviceName))(*)
+      verify(mockApiDefinitionConnector).fetchApi(eqTo(serviceName))(using *)
   }
 }
