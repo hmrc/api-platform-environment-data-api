@@ -18,13 +18,13 @@ package uk.gov.hmrc.apiplatformenvironmentdataapi.models
 
 import play.api.libs.json.{JsObject, Json, OFormat}
 
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models._
-import uk.gov.hmrc.apiplatform.modules.common.domain.models._
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.*
+import uk.gov.hmrc.apiplatform.modules.common.domain.models.*
 
 case class EndpointResponse(uriPattern: String, method: HttpMethod)
 
 object EndpointResponse {
-  implicit val endpointFormat: OFormat[EndpointResponse] = Json.format[EndpointResponse]
+  given endpointFormat: OFormat[EndpointResponse] = Json.format[EndpointResponse]
 
   def from(endpoint: Endpoint): EndpointResponse = {
     EndpointResponse(endpoint.uriPattern, endpoint.method)
@@ -34,7 +34,7 @@ object EndpointResponse {
 case class VersionResponse(versionNbr: ApiVersionNbr, status: ApiStatus, endpoints: List[EndpointResponse])
 
 object VersionResponse {
-  implicit val apiFormat: OFormat[VersionResponse] = Json.format[VersionResponse]
+  given apiFormat: OFormat[VersionResponse] = Json.format[VersionResponse]
 
   def from(apiVersion: ApiVersion): VersionResponse = {
     VersionResponse(apiVersion.versionNbr, apiVersion.status, apiVersion.endpoints.map(EndpointResponse.from))
@@ -50,7 +50,7 @@ case class ApiResponse(serviceName: ServiceName, context: ApiContext, name: Stri
 }
 
 object ApiResponse {
-  implicit val apiFormat: OFormat[ApiResponse] = Json.format[ApiResponse]
+  given apiFormat: OFormat[ApiResponse] = Json.format[ApiResponse]
 
   def from(apiDefinition: ApiDefinition): ApiResponse = {
     ApiResponse(apiDefinition.serviceName, apiDefinition.context, apiDefinition.name, apiDefinition.description, VersionResponse.from(apiDefinition.versions))

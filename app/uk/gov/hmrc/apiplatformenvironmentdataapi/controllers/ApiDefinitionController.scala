@@ -20,15 +20,15 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
 
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
-import uk.gov.hmrc.internalauth.client._
+import uk.gov.hmrc.internalauth.client.*
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models._
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.*
 import uk.gov.hmrc.apiplatformenvironmentdataapi.models.{ApiResponse, ErrorResponse}
 import uk.gov.hmrc.apiplatformenvironmentdataapi.services.ApisService
 
 @Singleton()
-class ApiDefinitionController @Inject() (apisService: ApisService, cc: ControllerComponents, auth: BackendAuthComponents)(implicit ec: ExecutionContext)
+class ApiDefinitionController @Inject() (apisService: ApisService, cc: ControllerComponents, auth: BackendAuthComponents)(using ec: ExecutionContext)
     extends BackendController(cc) {
   private lazy val notFound = NotFound(ErrorResponse("NOT_FOUND", "API could not be found").asJson)
 

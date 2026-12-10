@@ -1,4 +1,4 @@
 # microservice specific routes
 
 GET        /applications            uk.gov.hmrc.apiplatformenvironmentdataapi.controllers.ApplicationsController.getApplicationsByQueryParam()
-GET        /apis                    uk.gov.hmrc.apiplatformenvironmentdataapi.controllers.ApiDefinitionController.fetch(serviceName: ServiceName)
+GET        /apis                    uk.gov.hmrc.apiplatformenvironmentdataapi.controllers.ApiDefinitionController.fetch(serviceName: SimpleServiceName)

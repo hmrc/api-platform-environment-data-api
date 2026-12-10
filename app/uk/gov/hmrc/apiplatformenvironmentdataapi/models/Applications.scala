@@ -26,7 +26,7 @@ case class Applications(value: List[Application]) extends AnyVal {
 }
 
 object Applications {
-  implicit val format: Format[Applications] = Json.valueFormat[Applications]
+  given format: Format[Applications] = Json.valueFormat[Applications]
 }
 
 case class Application(applicationId: ApplicationId, name: ApplicationName, environment: Environment) {
@@ -41,5 +41,5 @@ object Application {
     environment = appWithCollaborators.deployedTo
   )
 
-  implicit val format: OFormat[Application] = Json.format[Application]
+  given format: OFormat[Application] = Json.format[Application]
 }

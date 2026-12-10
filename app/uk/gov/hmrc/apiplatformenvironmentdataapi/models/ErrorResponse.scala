@@ -23,5 +23,5 @@ case class ErrorResponse(code: String, message: String) {
 }
 
 object ErrorResponse {
-  implicit val format: Format[ErrorResponse] = Json.format[ErrorResponse]
+  given format: Format[ErrorResponse] = Json.format[ErrorResponse]
 }
