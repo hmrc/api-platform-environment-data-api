@@ -17,7 +17,7 @@
 package uk.gov.hmrc.apiplatformenvironmentdataapi.utils
 
 import uk.gov.hmrc.apiplatform.modules.applications.core.domain.models.ApplicationWithCollaboratorsFixtures
-import uk.gov.hmrc.apiplatformenvironmentdataapi.models._
+import uk.gov.hmrc.apiplatformenvironmentdataapi.models.*
 
 trait ApplicationTestData extends ApplicationWithCollaboratorsFixtures {
   val applicationId = standardApp.id

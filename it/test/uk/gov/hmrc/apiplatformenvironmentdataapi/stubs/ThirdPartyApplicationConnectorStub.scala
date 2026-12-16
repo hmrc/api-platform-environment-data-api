@@ -16,11 +16,11 @@
 
 package uk.gov.hmrc.apiplatformenvironmentdataapi.stubs
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 
 import play.api.libs.json.Json
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 
 import uk.gov.hmrc.apiplatform.modules.applications.core.domain.models.ApplicationWithCollaboratorsData
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId

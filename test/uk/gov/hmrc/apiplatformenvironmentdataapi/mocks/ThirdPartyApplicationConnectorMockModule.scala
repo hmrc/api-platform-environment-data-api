@@ -31,12 +31,12 @@ trait ThirdPartyApplicationConnectorMockModule extends MockitoSugar with Argumen
   object GetApplicationByClientId {
 
     def returns(application: ApplicationWithCollaborators) =
-      when(mockThirdPartyApplicationConnector.getApplicationByClientId(*[ClientId])(*)).thenReturn(Future.successful(Some(application)))
+      when(mockThirdPartyApplicationConnector.getApplicationByClientId(*[ClientId])(using *)).thenReturn(Future.successful(Some(application)))
 
     def returnsNone() =
-      when(mockThirdPartyApplicationConnector.getApplicationByClientId(*[ClientId])(*)).thenReturn(Future.successful(None))
+      when(mockThirdPartyApplicationConnector.getApplicationByClientId(*[ClientId])(using *)).thenReturn(Future.successful(None))
 
     def verifyCalledWith(clientId: ClientId) =
-      verify(mockThirdPartyApplicationConnector).getApplicationByClientId(eqTo(clientId))(*)
+      verify(mockThirdPartyApplicationConnector).getApplicationByClientId(eqTo(clientId))(using *)
   }
 }

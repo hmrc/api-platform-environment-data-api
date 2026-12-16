@@ -26,7 +26,7 @@ import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
 import uk.gov.hmrc.apiplatformenvironmentdataapi.connectors.ThirdPartyApplicationConnector
 
 @Singleton
-class ApplicationsService @Inject() (thirdPartyApplicationConnector: ThirdPartyApplicationConnector)(implicit val ec: ExecutionContext) {
+class ApplicationsService @Inject() (thirdPartyApplicationConnector: ThirdPartyApplicationConnector)(using ec: ExecutionContext) {
 
   def getApplicationByClientId(clientId: ClientId)(implicit hc: HeaderCarrier): Future[Option[ApplicationWithCollaborators]] = {
     thirdPartyApplicationConnector.getApplicationByClientId(clientId)

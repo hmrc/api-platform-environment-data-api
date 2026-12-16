@@ -16,11 +16,11 @@
 
 package uk.gov.hmrc.apiplatformenvironmentdataapi.stubs
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models._
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.*
 import uk.gov.hmrc.apiplatformenvironmentdataapi.utils.WireMockExtensions
 
 trait ApiDefinitionConnectorStub extends WireMockExtensions {

@@ -20,7 +20,7 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
-import uk.gov.hmrc.internalauth.client._
+import uk.gov.hmrc.internalauth.client.*
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
@@ -28,7 +28,7 @@ import uk.gov.hmrc.apiplatformenvironmentdataapi.models.{Application, Applicatio
 import uk.gov.hmrc.apiplatformenvironmentdataapi.services.ApplicationsService
 
 @Singleton()
-class ApplicationsController @Inject() (applicationsService: ApplicationsService, cc: ControllerComponents, auth: BackendAuthComponents)(implicit ec: ExecutionContext)
+class ApplicationsController @Inject() (applicationsService: ApplicationsService, cc: ControllerComponents, auth: BackendAuthComponents)(using ec: ExecutionContext)
     extends BackendController(cc) {
 
   def getApplicationsByQueryParam(): Action[AnyContent] =

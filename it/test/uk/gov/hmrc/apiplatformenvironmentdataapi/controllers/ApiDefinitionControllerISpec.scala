@@ -16,16 +16,16 @@
 
 package uk.gov.hmrc.apiplatformenvironmentdataapi.controllers
 
-import org.scalatest.matchers.must.Matchers.convertToAnyMustWrapper
+// import org.scalatest.matchers.must.Matchers.convertToAnyMustWrapper
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
 import play.api.Configuration
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.test.WireMockSupport
 
-import uk.gov.hmrc.apiplatformenvironmentdataapi.models._
+import uk.gov.hmrc.apiplatformenvironmentdataapi.models.*
 import uk.gov.hmrc.apiplatformenvironmentdataapi.stubs.{ApiDefinitionConnectorStub, InternalAuthStub}
 import uk.gov.hmrc.apiplatformenvironmentdataapi.utils.{ApiTestData, AsyncHmrcSpec}
 
@@ -57,7 +57,7 @@ class ApiDefinitionControllerISpec extends AsyncHmrcSpec with WireMockSupport wi
       val fakeRequest = FakeRequest("GET", s"/apis?serviceName=$aServiceName").withHeaders("Authorization" -> token)
 
       val result = route(app, fakeRequest).get
-      status(result) mustBe OK
+      status(result) shouldBe OK
       // the response body is tested in `tests/.../UsersControllerSpec` so not repeated here
     }
 
@@ -68,7 +68,7 @@ class ApiDefinitionControllerISpec extends AsyncHmrcSpec with WireMockSupport wi
       val fakeRequest = FakeRequest("GET", s"/apis").withHeaders("Authorization" -> token)
 
       val result = route(app, fakeRequest).get
-      status(result) mustBe BAD_REQUEST
+      status(result) shouldBe BAD_REQUEST
       contentAsJson(result) shouldBe ErrorResponse("BAD_REQUEST", "Missing parameter: serviceName").asJson
     }
   }
